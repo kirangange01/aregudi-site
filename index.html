@@ -73,7 +73,7 @@
         <div style="flex:1;min-width:130px;font-family:Georgia,serif;">
           <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9a8a72;">Wind</div>
           <div style="margin-top:4px;">
-            <span id="ag-wind-dir" style="font-size:34px;color:#2c2014;line-height:1;">WSW</span>
+            <span id="ag-wind-dir" style="font-size:34px;color:#2c2014;line-height:1;">&#8212;</span>
             <span id="ag-wind-deg" style="font-size:13px;color:#9a8a72;margin-left:6px;">—</span>
           </div>
           <div style="margin-top:8px;font-size:14px;color:#3a2a1c;">
@@ -89,13 +89,15 @@
             <img id="ag-moon-img" src="" alt="Current moon phase"
                  style="display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.2);" />
           </div>
-          <svg id="ag-moon-svg" viewBox="0 0 96 96" width="86" height="86" role="img" aria-label="Moon phase (fallback disc)">
-            <path d="M48,8 A40,40 0 0,0 48,88 Z" fill="#F1EBDA"/>
-            <path d="M48,8 A40,40 0 0,1 48,88 Z" fill="#363C56"/>
-            <ellipse cx="48" cy="48" rx="19.2" ry="40" fill="#F1EBDA"/>
-            <circle cx="34" cy="40" r="5" fill="#E4DCC6"/>
-            <circle cx="44" cy="62" r="3.4" fill="#E4DCC6"/>
-            <circle cx="30" cy="58" r="2.4" fill="#E4DCC6"/>
+          <svg id="ag-moon-svg" viewBox="0 0 96 96" width="86" height="86" role="img" aria-label="Moon phase">
+            <defs><clipPath id="ag-moon-clip"><path id="ag-moon-lit-clip" d="M 48,8 A 40,40 0 0,1 48,88 A 40.00,40 0 0,0 48,8 Z"/></clipPath></defs>
+            <circle cx="48" cy="48" r="40" fill="#363C56"/>
+            <path id="ag-moon-lit" d="M 48,8 A 40,40 0 0,1 48,88 A 40.00,40 0 0,0 48,8 Z" fill="#F1EBDA"/>
+            <g clip-path="url(#ag-moon-clip)">
+              <circle cx="34" cy="40" r="5" fill="#E4DCC6"/>
+              <circle cx="44" cy="62" r="3.4" fill="#E4DCC6"/>
+              <circle cx="30" cy="58" r="2.4" fill="#E4DCC6"/>
+            </g>
             <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(120,90,50,.22)"/>
           </svg>
           <div id="ag-moon-phase" style="font-family:Georgia,serif;font-size:13px;color:#2c2014;margin-top:4px;">—</div>
@@ -114,7 +116,7 @@
           </div>
           <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#3f6580;"><span>Next rain</span><b id="ag-rain-next">—</b></div>
           <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#3f6580;"><span>Season</span><b id="ag-monsoon">—</b></div>
-          <div id="ag-monsoon-note" style="font-size:11px;margin-top:11px;padding-top:9px;border-top:1px solid #d4e2ec;color:#5a7891;line-height:1.45;"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#9bb3c4;vertical-align:middle;margin-right:6px;"></span>SW monsoon active · on time</div>
+          <div style="font-size:11px;margin-top:11px;padding-top:9px;border-top:1px solid #d4e2ec;color:#5a7891;line-height:1.45;"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#9bb3c4;vertical-align:middle;margin-right:6px;"></span><span id="ag-monsoon-note">&#8212;</span></div>
         </div>
         <!-- Comfort & work -->
         <div style="background:#F4E7D2;border-radius:13px;padding:14px;">
@@ -136,7 +138,7 @@
           <div style="margin-top:8px;color:#3a3a66;">
             <span id="ag-planet" style="font-family:Georgia,serif;font-size:18px;line-height:1.3;">—</span>
           </div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#4b4b80;"><span>Moonrise</span><b>after 9 pm</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#4b4b80;"><span>Moonrise</span><b id="ag-moonrise">&#8212;</b></div>
           <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#4b4b80;white-space:nowrap;gap:8px;"><span>Shower</span><b id="ag-shower" style="white-space:nowrap;">—</b></div>
           <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#4b4b80;"><span>AQI</span><b><span id="ag-aqi-val" class="ag-good">—</span> · <span id="ag-aqi-cat">—</span></b></div>
           <div id="ag-suggest" style="margin-top:11px;font-size:12px;line-height:1.5;color:#3a3a66;border-top:0.5px solid rgba(95,95,147,.2);padding-top:9px;">—</div>

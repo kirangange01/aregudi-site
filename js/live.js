@@ -1,45 +1,67 @@
-/* live.js — Live-proof strip, field readings, and trail-camera
-   Reads farm data from a JSON feed that the Pi / n8n pipeline updates.
-   NO API token in the browser: the pipeline writes data/live.json (or a
-   remote endpoint set via window.AREGUDI_LIVE_URL). Falls back to the
-   baked-in values in the markup if the feed is unavailable. */
+/* live.js — field readings, BirdNET, and trail-camera strip
+   Reads data/live.json, which the Pi / n8n pipeline overwrites. No API token in
+   the browser.
+
+   THE RULE THAT MATTERS: a reading older than MAX_AGE_H is NOT shown. The old
+   version rendered whatever was in the file and stamped it with a time-only
+   label ("updated 08:40 IST"), so a six-week-old snapshot read as this morning.
+   A stale feed is now indistinguishable from no feed — which is the truth. */
 (function () {
   if (!document.querySelector('[data-live], [data-trailcam], [data-r-moist]')) return;
 
-  var SRC = window.AREGUDI_LIVE_URL || 'data/live.json';
+  var SRC       = window.AREGUDI_LIVE_URL || 'data/live.json';
+  var MAX_AGE_H = 6;                      // older than this ⇒ treat as not connected
+  var DASH      = '\u2014';
+
+  function ageHours(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return Infinity;
+    return (Date.now() - t) / 3600000;
+  }
 
   function rel(iso) {
-    try {
-      var then = new Date(iso).getTime();
-      var mins = Math.round((Date.now() - then) / 60000);
-      if (isNaN(mins)) return '';
-      if (mins < 1) return 'just now';
-      if (mins < 60) return mins + ' min ago';
-      var hrs = Math.round(mins / 60);
-      if (hrs < 24) return hrs + ' hr ago';
-      return Math.round(hrs / 24) + ' d ago';
-    } catch (e) { return ''; }
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return '';
+    var mins = Math.round((Date.now() - t) / 60000);
+    if (mins < 1)  return 'just now';
+    if (mins < 60) return mins + ' min ago';
+    var hrs = Math.round(mins / 60);
+    if (hrs < 24)  return hrs + ' hr ago';
+    return Math.round(hrs / 24) + ' d ago';
   }
 
-  function timeIST(iso) {
-    try {
-      return new Date(iso).toLocaleTimeString('en-IN', {
-        hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'
-      });
-    } catch (e) { return ''; }
+  /* Time only if it is today; otherwise the date too. A time-only stamp on an
+     old reading is what made the stale feed look live. */
+  function stamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var opts = { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' };
+    var sameDay = d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }) ===
+                  new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    if (!sameDay) { opts.day = '2-digit'; opts.month = 'short'; }
+    return 'updated ' + d.toLocaleString('en-IN', opts) + ' IST';
   }
 
-  /* set EVERY matching node (a page can show the same datum twice) */
   function set(sel, val) {
-    if (val == null || val === '') return;
+    if (val === null || val === undefined || val === '') return;
     document.querySelectorAll(sel).forEach(function (el) { el.textContent = val; });
+  }
+
+  /* Nothing usable: every reading reads "—" and the strip says so. */
+  function blank(message) {
+    ['[data-r-moist]', '[data-r-ph]', '[data-r-soiltemp]', '[data-r-airtemp]',
+     '[data-r-rain]', '[data-r-wind]', '[data-weather-v]', '[data-sensor-v]',
+     '[data-bird-v]'].forEach(function (s) { set(s, DASH); });
+    ['[data-weather-s]', '[data-sensor-s]'].forEach(function (s) { set(s, ' '); });
+    set('[data-bird-s]', 'awaiting first detection');
+    set('[data-stamp]', message);
+    set('[data-tc-cap]', 'Camera not yet installed');
   }
 
   function trailcam(t) {
     var frame = document.querySelector('[data-tc-frame]');
     if (!frame) return;
-    var hasFrame = t && t.image && !t.has_human;
-    if (hasFrame) {
+    if (t && t.image && !t.has_human) {
       var img = frame.querySelector('[data-tc-img]');
       if (img) img.style.backgroundImage = 'url("' + t.image + '")';
       frame.classList.add('has-img');
@@ -50,42 +72,45 @@
   }
 
   fetch(SRC, { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('feed'); return r.json(); })
+    .then(function (r) { if (!r.ok) throw new Error('feed ' + r.status); return r.json(); })
     .then(function (d) {
-      if (d.weather) {
-        set('[data-weather-v]', (d.weather.temp_c != null ? d.weather.temp_c + '°C' : '—'));
-        var ws = [];
-        if (d.weather.condition) ws.push(d.weather.condition);
-        if (d.weather.rain_today_mm != null) ws.push(d.weather.rain_today_mm + ' mm today');
-        if (d.weather.wind_kph != null) ws.push(d.weather.wind_kph + ' km/h wind');
-        set('[data-weather-s]', ws.join(' · '));
-        set('[data-r-airtemp]', (d.weather.temp_c != null ? d.weather.temp_c + '°C' : '—'));
-        set('[data-r-rain]', (d.weather.rain_today_mm != null ? d.weather.rain_today_mm + ' mm' : '—'));
-        set('[data-r-wind]', (d.weather.wind_kph != null ? d.weather.wind_kph + ' km/h' : '—'));
+      /* Gate 1 — is the feed live at all? */
+      if (!d || !d.updated || ageHours(d.updated) > MAX_AGE_H) {
+        blank('field nodes not yet connected');
+        return;
       }
-      if (d.bird) {
-        set('[data-bird-v]', d.bird.species || '—');
-        var bs = [];
-        if (d.bird.kannada) bs.push(d.bird.kannada);
-        if (d.bird.time) bs.push('heard ' + rel(d.bird.time));
-        set('[data-bird-s]', bs.join(' · '));
-      }
-      if (d.sensors) {
-        set('[data-sensor-v]', (d.sensors.online != null ? d.sensors.online + '/' + (d.sensors.total || '?') + ' live' : '—'));
-        var ss = [];
-        if (d.sensors.last_soil_pct != null) ss.push('soil ' + d.sensors.last_soil_pct + '%');
-        if (d.sensors.last_soil_time) ss.push(rel(d.sensors.last_soil_time));
-        set('[data-sensor-s]', ss.join(' · '));
-        set('[data-r-moist]', (d.sensors.soil_moist_pct != null ? d.sensors.soil_moist_pct + '%' : '—'));
-        set('[data-r-ph]', (d.sensors.soil_ph != null ? d.sensors.soil_ph : '—'));
-        set('[data-r-soiltemp]', (d.sensors.soil_temp_c != null ? d.sensors.soil_temp_c + '°C' : '—'));
-      }
+
+      var w = d.weather || {}, b = d.bird || {}, s = d.sensors || {};
+
+      set('[data-weather-v]',  w.temp_c != null ? w.temp_c + '°C' : DASH);
+      var ws = [];
+      if (w.condition)          ws.push(w.condition);
+      if (w.rain_today_mm != null) ws.push(w.rain_today_mm + ' mm today');
+      if (w.wind_kph != null)   ws.push(w.wind_kph + ' km/h wind');
+      set('[data-weather-s]',   ws.join(' · '));
+      set('[data-r-airtemp]',   w.temp_c != null ? w.temp_c + '°C' : DASH);
+      set('[data-r-rain]',      w.rain_today_mm != null ? w.rain_today_mm + ' mm' : DASH);
+      set('[data-r-wind]',      w.wind_kph != null ? w.wind_kph + ' km/h' : DASH);
+
+      set('[data-bird-v]',      b.species || DASH);
+      var bs = [];
+      if (b.kannada) bs.push(b.kannada);
+      if (b.time)    bs.push('heard ' + rel(b.time));
+      set('[data-bird-s]',      bs.length ? bs.join(' · ') : 'awaiting first detection');
+
+      set('[data-sensor-v]',    s.online != null ? s.online + '/' + (s.total || '?') + ' live' : DASH);
+      var ss = [];
+      if (s.last_soil_pct != null) ss.push('soil ' + s.last_soil_pct + '%');
+      if (s.last_soil_time)        ss.push(rel(s.last_soil_time));
+      set('[data-sensor-s]',    ss.join(' · '));
+      set('[data-r-moist]',     s.soil_moist_pct != null ? s.soil_moist_pct + '%' : DASH);
+      set('[data-r-ph]',        s.soil_ph != null ? s.soil_ph : DASH);
+      set('[data-r-soiltemp]',  s.soil_temp_c != null ? s.soil_temp_c + '°C' : DASH);
+
       trailcam(d.trailcam);
-      if (d.updated) set('[data-stamp]', 'updated ' + timeIST(d.updated) + ' IST');
+      set('[data-stamp]', stamp(d.updated));
     })
     .catch(function () {
-      // keep the baked-in fallback values; mark as sample
-      set('[data-stamp]', 'sample data — feed connects at deploy');
-      set('[data-tc-cap]', 'Camera not yet installed — placeholder');
+      blank('field nodes not yet connected');
     });
 })();
