@@ -106,6 +106,8 @@ p { max-width: 36em; }
   html:not(.js) .nav { flex-wrap: wrap; gap: 6px 18px; }
 }
 
+.nb { white-space: nowrap; }
+
 /* Home hero: the live grove */
 .hero { position: relative; background: var(--night); color: #fff; }
 .stage { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; }
