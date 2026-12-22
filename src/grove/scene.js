@@ -227,12 +227,22 @@ export class Grove {
     const fp = [], fc = [];
     let nf = 0;
     const edge = HALF * SPACING + 9;
+    // Each tree is a cluster of leaf masses, darker low down, so it reads as a crown from above.
+    const lite = (this.renderer.domElement.clientWidth || window.innerWidth) < 700;
     const ring = (x, z) => {
       const s = 6 + R() * 6;
-      const col = lin(['#27481f', '#34592a', '#1f3d1c', '#456a2c'][Math.floor(R() * 4)], 0.75);
-      fp.push(x + (R() - 0.5) * 5, -0.5, z + (R() - 0.5) * 6, s);
-      fc.push(col[0], col[1], col[2], R());
-      nf++;
+      const col = lin(['#27481f', '#2f5327', '#1f3d1c', '#3c5f29'][Math.floor(R() * 4)], 0.75);
+      const cx = x + (R() - 0.5) * 5, cz = z + (R() - 0.5) * 6;
+      const n = lite ? 2 : 5;
+      for (let k = 0; k < n; k++) {
+        const a = R() * 6.283, d = k ? s * (0.2 + R() * 0.24) : 0;
+        const h = k ? s * (0.04 + R() * 0.34) : s * 0.36;
+        const ps = s * (k ? 0.36 + R() * 0.22 : 0.6);
+        const shade = 0.42 + 0.62 * Math.min(1, (h + ps) / s) + (R() - 0.5) * 0.18;
+        fp.push(cx + Math.cos(a) * d, h - 0.5, cz + Math.sin(a) * d, ps);
+        fc.push(col[0] * shade, col[1] * shade, col[2] * shade, R());
+        nf++;
+      }
     };
     for (let x = -edge - 12; x <= edge + 12; x += 4.5) { ring(x, -DEPTH - 12); ring(x, -DEPTH - 20); ring(x, 26); }
     for (let z = -DEPTH - 10; z <= 26; z += 4.5) { ring(-edge - 4, z); ring(edge + 4, z); }

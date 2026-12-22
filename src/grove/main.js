@@ -128,7 +128,7 @@ function mountGrove(root) {
     grove.render(current, time);
     place();
     // Ease the load on slow devices: drop resolution before dropping frames.
-    slow = dt > 0.03 ? slow + 1 : Math.max(0, slow - 1);
+    slow = dt > 0.042 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 40 && grove.dpr > 1) {
       slow = 0;
       grove.dpr = Math.max(1, grove.dpr - 0.25);
