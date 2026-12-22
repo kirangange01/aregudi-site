@@ -52,6 +52,7 @@
     <header class="stick"><h2>Request a visit</h2><p>Tell us who you are and why. We reply by email.</p></header>
     <form name="visit-request" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="visit-request">
+      <input type="hidden" name="subject" value="Aré Guḍi website: new visit or trial request (%{submissionId})">
       <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div><label for="name">Name</label><input id="name" name="name" type="text" required autocomplete="name"></div>
       <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
