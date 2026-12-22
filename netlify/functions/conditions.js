@@ -14,8 +14,10 @@
 //      well inside Netlify's 10 s cap.
 
 const STATION_ID  = '168737';
-const STATION_LAT = 14.4209;
-const STATION_LON = 75.1375;
+// Rounded to one decimal on purpose: precise enough for a regional weather
+// model and for sky positions, and it never pins the farm on a map.
+const STATION_LAT = 14.4;
+const STATION_LON = 75.1;
 
 const IST_MS = 5.5 * 3600 * 1000;
 const DAY_MS = 86400000;
@@ -289,11 +291,16 @@ const SHOWERS = [
   { name:'Leonids',         peak:'11-17' },
   { name:'Geminids',        peak:'12-14' },
 ];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function showerLabel(s, year){
+  const [m, d] = s.peak.split('-').map(Number);
+  return `${s.name}, ${d} ${MONTHS[m - 1]} ${year}`;
+}
 function nextShower(nowMs){
   const p = istParts(nowMs);
   const mmdd = String(p.mo).padStart(2,'0') + '-' + String(p.day).padStart(2,'0');
-  for(const s of SHOWERS) if(s.peak >= mmdd) return `${s.name} · ${s.peak.replace('-',' ')} ${p.y}`;
-  return `${SHOWERS[0].name} · ${SHOWERS[0].peak.replace('-',' ')} ${p.y + 1}`;
+  for(const s of SHOWERS) if(s.peak >= mmdd) return showerLabel(s, p.y);
+  return showerLabel(SHOWERS[0], p.y + 1);
 }
 
 /* ────────────────  planets: computed ephemeris, not a lookup  ────────────────
@@ -787,7 +794,6 @@ exports.handler = async function(){
     const body = {
       ok: !!obs,
       updated: new Date(nowMs).toISOString(),
-      station: { id: STATION_ID, lat: STATION_LAT, lon: STATION_LON },
       sources: {
         observation: obs ? obs.source : null,
         forecast:    fc  ? fc.source  : null,
@@ -871,5 +877,5 @@ exports.handler = async function(){
 module.exports._internals = {
   moonState, moonTimesForDay, moonIllumination, nextMoonEvent, istParts, fmtISTfromMs,
   windLabel, beaufort, uvLevel, workCond, aqiCategory, seasonNote, monsoonBandWord, makeSuggestion,
-  planetsTonight, planetGeo, helio, altAz, sunFrom, toDays,
+  planetsTonight, planetGeo, helio, altAz, sunFrom, toDays, nextShower,
 };

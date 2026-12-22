@@ -1,0 +1,9 @@
+{
+  "name": "aregudi-3d",
+  "private": true,
+  "description": "Source for js/grove.js: the live grove, the planting station and the land model. Run npm install and npm run build in this folder.",
+  "scripts": {
+    "build": "esbuild grove/main.js --bundle --minify --format=iife --target=es2020 --outfile=../js/grove.js"
+  },
+  "devDependencies": { "esbuild": "^0.28.0", "three": "^0.188.0" }
+}

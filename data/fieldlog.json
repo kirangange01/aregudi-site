@@ -1,0 +1,72 @@
+{
+  "_about": "Field log for aregudi.in. Newest first. date: YYYY-MM-DD, or YYYY-MM for a whole month. text: one to three short sentences. photo is optional: src is the image path without size or extension (files src-480.avif and src-480.jpg must exist), alt says what is in the picture, caption says when it was taken.",
+  "entries": [
+    {
+      "date": "2026-12-19",
+      "text": "Biochar batch 16 done. Three forest hives checked, all healthy. Pepper in the forest plot is two to three weeks from picking.",
+      "photo": {
+        "src": "images/biochar-retort",
+        "alt": "The barrel retort standing on red soil with its chimney fitted",
+        "caption": "The barrel retort, photographed 9 December 2026.",
+        "width": 2600,
+        "height": 3328
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "text": "First compost pile of the season built and covered: areca husk and cow dung."
+    },
+    {
+      "date": "2026-12-16",
+      "text": "All 94 rows watered: rows 42 to 94 in the morning, rows 1 to 41 overnight."
+    },
+    {
+      "date": "2026-12-05",
+      "text": "One farm hive found empty after an ant attack. Weekly checks were not enough, so the ant barriers are now on a three-times-a-week schedule.",
+      "photo": {
+        "src": "images/hive-mango-orchard",
+        "alt": "A green hive box numbered 1 on its stand in the mango orchard, a steel bowl on top",
+        "caption": "Hive 1 on 5 December 2026, covered in red ants.",
+        "width": 2600,
+        "height": 4160
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "text": "Third areca harvest of the season finished.",
+      "photo": {
+        "src": "images/harvest-trailer",
+        "alt": "A trailer filled with harvested areca nuts, orange and green",
+        "caption": "The trailer on 4 December 2026.",
+        "width": 2600,
+        "height": 3328
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "text": "Drip lines for the jackfruit finished."
+    },
+    {
+      "date": "2026-11-11",
+      "text": "Soil moisture checked with a hand meter as the dry season starts.",
+      "photo": {
+        "src": "images/moisture-meter",
+        "alt": "A green hand-held soil moisture meter pushed into the soil among ground cover",
+        "caption": "The hand meter, 11 November 2026.",
+        "width": 2600,
+        "height": 2912
+      }
+    },
+    {
+      "date": "2026-09",
+      "text": "Krishi Honda pond dug, about 142 × 49 ft at the bottom. Lining comes next.",
+      "photo": {
+        "src": "images/pond-dug",
+        "alt": "A long rectangular pit cut into red laterite, dry, with sloped sides",
+        "caption": "The pond dug and dry, photographed 6 November 2026.",
+        "width": 4160,
+        "height": 2600
+      }
+    }
+  ]
+}

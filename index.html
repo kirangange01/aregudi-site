@@ -1,304 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aré Guḍi — High-tech powered. Tradition rooted.</title>
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#f2cdac" />
-
-  <meta name="description" content="A working farm and living lab in the Western Ghats: rooted in Karnataka soil, instrumented with real IoT, built for high-tech pilots that need real ground beneath them." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="css/styles.css" />
-  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
-
-  <!-- Open Graph / WhatsApp / iMessage -->
-  <meta property="og:type"         content="website" />
-  <meta property="og:url"          content="https://aregudi.in/" />
-  <meta property="og:title"        content="Aré Guḍi Farms" />
-  <meta property="og:description"  content="Regenerative areca and pepper farm in the Western Ghats, Karnataka — where traditional cultivation meets live IoT data and precision agronomy." />
-  <meta property="og:image"        content="https://aregudi.in/images/og-preview.jpg" />
-  <meta property="og:image:width"  content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:site_name"    content="Aré Guḍi" />
-
-  <!-- Twitter / X Card -->
-  <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="Aré Guḍi Farms" />
-  <meta name="twitter:description" content="Regenerative areca and pepper farm in the Western Ghats, Karnataka — where traditional cultivation meets live IoT data and precision agronomy." />
-  <meta name="twitter:image"       content="https://aregudi.in/images/og-preview.jpg" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aré Guḍi: a working farm, open for field trials</title>
+<meta name="description" content="A working areca and black pepper farm in the Western Ghats of Karnataka. Agritech companies test here on a real crop, and groups come to learn.">
+<link rel="canonical" href="https://aregudi.in/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#141938">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aregudi.in/">
+<meta property="og:title" content="Aré Guḍi: a working farm, open for field trials">
+<meta property="og:description" content="A working areca and black pepper farm in the Western Ghats of Karnataka. Agritech companies test here on a real crop, and groups come to learn.">
+<meta property="og:image" content="https://aregudi.in/images/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Aré Guḍi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aré Guḍi: a working farm, open for field trials">
+<meta name="twitter:description" content="A working areca and black pepper farm in the Western Ghats of Karnataka. Agritech companies test here on a real crop, and groups come to learn.">
+<meta name="twitter:image" content="https://aregudi.in/images/og-preview.jpg">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script>(function(d){var c=d.documentElement.classList;c.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&d.createElement('canvas').getContext('webgl2'))c.add('has-grove')}catch(e){}})(document)</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Aré Guḍi", "alternateName": "ಅರೆ ಗುಡಿ", "url": "https://aregudi.in/", "logo": "https://aregudi.in/images/are-gudi-logo.png", "description": "A working areca palm and black pepper farm in the Western Ghats of Karnataka, open for agritech field trials and visits.", "foundingDate": "2024", "address": {"@type": "PostalAddress", "addressRegion": "Western Ghats, Karnataka", "addressCountry": "IN"}}</script>
 </head>
 <body>
-
-  <header class="site-head">
-    <div class="wrap">
-      <a class="brand" href="index.html"><img src="images/are-gudi-logo.png" alt="Aré Guḍi" class="brand-logo"></a>
-      <button class="nav-toggle" aria-expanded="false" aria-label="Menu">Menu</button>
-      <nav class="nav">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="farm.html">The Farm</a>
-        <a href="tech.html">Live Data</a>
-        <a href="innovators.html">For Innovators</a>
-        <a href="visit.html">Visit</a>
-      </nav>
+<a class="skip" href="#main">Skip to the content</a>
+<main id="main">
+<section class="hero scrolls" data-grove-scroll aria-label="The grove, drawn live from the farm's weather">
+  <div class="stage" data-grove data-surveyed="26">
+    <picture><source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="images/avenue-mist-tall-480.avif 480w, images/avenue-mist-tall-636.avif 636w" sizes="100vw"><source media="(max-aspect-ratio: 1/1)" srcset="images/avenue-mist-tall-480.jpg 480w, images/avenue-mist-tall-636.jpg 636w" sizes="100vw"><source type="image/avif" srcset="images/avenue-mist-wide-480.avif 480w, images/avenue-mist-wide-800.avif 800w, images/avenue-mist-wide-936.avif 936w" sizes="100vw"><img src="images/avenue-mist-wide-936.jpg" srcset="images/avenue-mist-wide-480.jpg 480w, images/avenue-mist-wide-800.jpg 800w, images/avenue-mist-wide-936.jpg 936w" sizes="100vw" width="936" height="585" alt="The main track through the palms on a misty morning, with Gunda the farm dog standing on it" fetchpriority="high"></picture>
+    <canvas aria-hidden="true"></canvas>
+    <header class="top over">
+  <a class="brand" href="./" aria-label="Aré Guḍi, home"><span class="brand-mark"><img src="images/are-gudi-logo.png" alt="" width="200" height="200"></span><span class="brand-name"><b>Aré Guḍi</b><span class="kn" lang="kn">ಅರೆ ಗುಡಿ</span></span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="farm.html">The farm</a><a href="tech.html">Live data</a><a href="innovators.html">For innovators</a><a href="visit.html">Visit</a><a class="btn" href="visit.html#request">Request a visit</a></nav>
+</header>
+    <p class="grove-note tag" data-grove-note hidden></p>
+    <div class="hero-copy">
+      <h1>A working farm, open for field trials.</h1>
+      <p class="lead">Areca palm and black pepper in the Western Ghats of Karnataka. Agritech companies test here on a real crop. Groups come to learn.</p>
+      <p class="actions"><a class="btn" href="visit.html#request">Request a visit or a trial</a><a href="#needs">See the six live needs</a></p>
     </div>
-  </header>
-
-  <!-- HERO -->
-  <section class="hero-full" data-parallax="0.1">
-    <div class="bg"><img src="images/gunda-avenue-run.jpg" alt="Gunda, the farm dog, runs down an avenue of areca palms at Aré Guḍi, Western Ghats" /></div>
-    <div class="wrap on-dark">
-      <span class="eyebrow reveal in">Aré Guḍi · Western Ghats</span>
-      <h1 class="reveal in">High-tech powered.<br><em>Tradition rooted.</em></h1>
-      <p class="lead reveal in">A traditional farm wired for the future — rooted in Western Ghats soil, alive with IoT, built for pilots that need real ground beneath them.</p>
-      <div class="btn-row reveal in">
-        <a class="btn btn-primary" href="visit.html">Request a Visit</a>
-        <a class="btn btn-ghost" href="innovators.html">Apply via GLB Accelerator</a>
-      </div>
+    <div class="states" role="group" aria-label="See the grove in other weather">
+      <button type="button" data-grove-state="live" aria-pressed="true">Live</button><button type="button" data-grove-state="dawn" aria-pressed="false">Dawn</button><button type="button" data-grove-state="noon" aria-pressed="false">Noon</button><button type="button" data-grove-state="rain" aria-pressed="false">Monsoon</button><button type="button" data-grove-state="night" aria-pressed="false">Night</button>
     </div>
-  </section>
+    <div class="hero-plan" aria-hidden="true"><p><span class="num">26 of 94 rows</span> surveyed palm by palm, as of 19 December 2026. Each orange mark is a palm on record, shown in row order.</p></div>
+    <div class="callout tag" aria-hidden="true" data-callout="3.05,4.5,-3.05" data-from="0" data-to="0.07" data-wide><span>Areca palm, about 8 years old</span></div><div class="callout tag" aria-hidden="true" data-callout="3.05,2.3,0" data-from="0" data-to="0.07" data-wide><span>Pepper vine, second year</span></div><div class="callout tag" aria-hidden="true" data-callout="3.05,1.25,-1.52" data-from="0" data-to="0.07" data-wide><span>10 ft between palms</span></div><div class="callout tag" aria-hidden="true" data-callout="-143.3,13,-47" data-from="0.86" data-to="1"><span>Row 1</span></div><div class="callout tag" aria-hidden="true" data-callout="-67.1,13,-47" data-from="0.86" data-to="1"><span>Row 26</span></div><div class="callout tag" aria-hidden="true" data-callout="143.3,13,-47" data-from="0.86" data-to="1"><span>Row 94</span></div><div class="callout tag" aria-hidden="true" data-callout="0,13,-10" data-from="0.86" data-to="1"><span>Track</span></div>
+    <p class="hero-strip tag"><span class="grow"><span class="when-grove">Drawn live from the farm’s weather.</span><span class="when-photo">Photograph, October 2025. The readings are live.</span></span><span>Farm time <b data-ag="ag-clock-short">—</b></span><span><b data-ag="ag-temp">—</b></span><span>Wind <b data-ag="ag-wind-dir">—</b> <b data-ag="ag-wind-spd">—</b> km/h, gusts <b data-ag="ag-wind-gust">—</b></span><span>Rain today <b data-ag="ag-rain-today">—</b></span><span class="wide">Moon <b data-ag="ag-moon-phase">—</b></span><span class="wide">Source: <span data-ag="ag-source-short">—</span></span><span data-ag="ag-stamp">connecting</span></p>
+  </div>
+</section>
 
-  <!-- CONDITIONS BANNER -->
-  <section class="band" style="background:#F8F2E5;border-bottom:0.5px solid rgba(120,90,50,.18);">
-    <div class="wrap">
-      <div class="reveal" style="max-width:60ch;margin-bottom:2rem;">
-        <span class="eyebrow plain">Live conditions &amp; what to plan for</span>
-        <h2 style="margin-top:.8rem;">The farm, right now</h2>
-      </div>
-      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:1.6rem;">
-        <!-- COMPASS -->
-        <svg viewBox="0 0 160 160" width="120" height="120" role="img" aria-label="Wind compass" style="flex:0 0 auto;">
-          <circle cx="80" cy="80" r="66" fill="#fff" stroke="rgba(120,90,50,.18)"/>
-          <circle cx="80" cy="80" r="53" fill="none" stroke="rgba(120,90,50,.10)"/>
-          <text x="80" y="23" text-anchor="middle" font-size="12" fill="#7a6a52" font-weight="500" font-family="Georgia,serif">N</text>
-          <text x="143" y="84" text-anchor="middle" font-size="12" fill="#b3a288" font-family="Georgia,serif">E</text>
-          <text x="80" y="148" text-anchor="middle" font-size="12" fill="#b3a288" font-family="Georgia,serif">S</text>
-          <text x="18" y="84" text-anchor="middle" font-size="12" fill="#b3a288" font-family="Georgia,serif">W</text>
-          <g id="ag-needle" style="transform-origin:80px 80px;transition:transform .8s cubic-bezier(.2,.8,.2,1)">
-            <polygon points="80,26 73,82 87,82" fill="#2E4259"/>
-            <polygon points="80,134 73,82 87,82" fill="#cdbfa6"/>
-          </g>
-          <circle cx="80" cy="80" r="5.5" fill="#fff" stroke="#2E4259" stroke-width="2"/>
-        </svg>
-        <!-- WIND INFO -->
-        <div style="flex:1;min-width:130px;font-family:Georgia,serif;">
-          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9a8a72;">Wind</div>
-          <div style="margin-top:4px;">
-            <span id="ag-wind-dir" style="font-size:34px;color:#2c2014;line-height:1;">&#8212;</span>
-            <span id="ag-wind-deg" style="font-size:13px;color:#9a8a72;margin-left:6px;">—</span>
-          </div>
-          <div style="margin-top:8px;font-size:14px;color:#3a2a1c;">
-            <span id="ag-wind-spd" style="font-size:22px;font-family:Georgia,serif;">—</span> km/h
-            <span style="color:#9a8a72;"> · gust </span>
-            <b id="ag-wind-gust">—</b> km/h
-          </div>
-          <div id="ag-wind-bft" style="margin-top:6px;font-size:12.5px;color:#5d7a39;font-family:var(--body);">—</div>
-        </div>
-        <!-- MOON -->
-        <div style="flex:0 0 auto;text-align:center;min-width:100px;">
-          <div id="ag-moon-photo" style="display:none;width:86px;height:86px;border-radius:50%;overflow:hidden;margin:0 auto;">
-            <img id="ag-moon-img" src="" alt="Current moon phase"
-                 style="display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.2);" />
-          </div>
-          <svg id="ag-moon-svg" viewBox="0 0 96 96" width="86" height="86" role="img" aria-label="Moon phase">
-            <defs><clipPath id="ag-moon-clip"><path id="ag-moon-lit-clip" d="M 48,8 A 40,40 0 0,1 48,88 A 40.00,40 0 0,0 48,8 Z"/></clipPath></defs>
-            <circle cx="48" cy="48" r="40" fill="#363C56"/>
-            <path id="ag-moon-lit" d="M 48,8 A 40,40 0 0,1 48,88 A 40.00,40 0 0,0 48,8 Z" fill="#F1EBDA"/>
-            <g clip-path="url(#ag-moon-clip)">
-              <circle cx="34" cy="40" r="5" fill="#E4DCC6"/>
-              <circle cx="44" cy="62" r="3.4" fill="#E4DCC6"/>
-              <circle cx="30" cy="58" r="2.4" fill="#E4DCC6"/>
-            </g>
-            <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(120,90,50,.22)"/>
-          </svg>
-          <div id="ag-moon-phase" style="font-family:Georgia,serif;font-size:13px;color:#2c2014;margin-top:4px;">—</div>
-          <div id="ag-moon-illum" style="font-size:11.5px;color:#9a8a72;">—</div>
-        </div>
-      </div>
-
-      <!-- THREE PANELS -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">
-        <!-- Rain & monsoon -->
-        <div style="background:#E9F1F6;border-radius:13px;padding:14px;">
-          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5a7891;font-weight:500;">Rain &amp; monsoon</div>
-          <div style="margin-top:8px;color:#234a66;">
-            <span id="ag-rain-today" style="font-family:Georgia,serif;font-size:28px;line-height:1;">—</span>
-            <span id="ag-rain-sub" style="font-size:12.5px;color:#5a7891;margin-left:4px;">—</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#3f6580;"><span>Next rain</span><b id="ag-rain-next">—</b></div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#3f6580;"><span>Season</span><b id="ag-monsoon">—</b></div>
-          <div style="font-size:11px;margin-top:11px;padding-top:9px;border-top:1px solid #d4e2ec;color:#5a7891;line-height:1.45;"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#9bb3c4;vertical-align:middle;margin-right:6px;"></span><span id="ag-monsoon-note">&#8212;</span></div>
-        </div>
-        <!-- Comfort & work -->
-        <div style="background:#F4E7D2;border-radius:13px;padding:14px;">
-          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9a7b45;font-weight:500;">Comfort &amp; work</div>
-          <div style="margin-top:8px;color:#6b4f1d;">
-            <span id="ag-feels" style="font-family:Georgia,serif;font-size:28px;line-height:1;">—</span>
-            <span style="font-size:12.5px;color:#9a7b45;margin-left:4px;">feels-like</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#7a5a28;"><span>Humidity</span><b id="ag-humidity">—</b></div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#7a5a28;"><span>UV</span><b id="ag-uv">—</b></div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#7a5a28;"><span>Sun</span><b id="ag-sun">—</b></div>
-          <span id="ag-work-pill" style="display:inline-block;font-size:11.5px;padding:4px 10px;border-radius:20px;margin-top:10px;font-weight:500;background:#DDEBC8;color:#3B6D11;">
-            <span id="ag-work">—</span>
-          </span>
-        </div>
-        <!-- Sky tonight -->
-        <div style="background:#E7E8F1;border-radius:13px;padding:14px;">
-          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5f5f93;font-weight:500;">Sky tonight</div>
-          <div style="margin-top:8px;color:#3a3a66;">
-            <span id="ag-planet" style="font-family:Georgia,serif;font-size:18px;line-height:1.3;">—</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#4b4b80;"><span>Moonrise</span><b id="ag-moonrise">&#8212;</b></div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#4b4b80;white-space:nowrap;gap:8px;"><span>Shower</span><b id="ag-shower" style="white-space:nowrap;">—</b></div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px;color:#4b4b80;"><span>AQI</span><b><span id="ag-aqi-val" class="ag-good">—</span> · <span id="ag-aqi-cat">—</span></b></div>
-          <div id="ag-suggest" style="margin-top:11px;font-size:12px;line-height:1.5;color:#3a3a66;border-top:0.5px solid rgba(95,95,147,.2);padding-top:9px;">—</div>
-        </div>
-      </div>
-
-      <!-- FOOTER STRIP -->
-      <div style="display:flex;align-items:center;gap:8px;margin-top:16px;font-size:12px;color:#9a8a72;border-top:0.5px solid rgba(120,90,50,.14);padding-top:12px;">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span id="ag-clock">—</span> IST · <span id="ag-stamp">connecting…</span>
+<section class="band">
+  <div class="grid">
+    <header class="stick"><h2>A real farm first. The technology is here because the farm needs it.</h2>
+      <p>Aré Guḍi was founded in 2024. It grows areca and pepper, keeps bees, makes its own compost and biochar, and logs what it does. Companies come to test equipment, sensors and biological inputs. Visitors come to see how it works.</p>
+      <p class="actions"><a href="farm.html">Walk the land</a></p></header>
+    <div>
+      <figure><picture><source type="image/avif" srcset="images/gunda-misty-avenue-480.avif 480w, images/gunda-misty-avenue-800.avif 800w" sizes="(min-width: 900px) 60vw, 100vw"><img src="images/gunda-misty-avenue-800.jpg" srcset="images/gunda-misty-avenue-480.jpg 480w, images/gunda-misty-avenue-800.jpg 800w" sizes="(min-width: 900px) 60vw, 100vw" width="900" height="1600" alt="Gunda, the farm’s yellow Labrador, on the red soil track between tall rows of areca palm in thick morning mist" loading="lazy" decoding="async"></picture><figcaption>Gunda on the main track. October 2025. The grove at the top of this page is modelled on this view.</figcaption></figure>
+      <div class="facts" style="margin-top:32px">
+        <div><span class="num">15.5 acres</span>owned and run directly, inside 50+ acres of managed family land open for trials</div>
+        <div><span class="num">About 3,000</span>areca palms, about 8 years old, in 94 rows about 10 ft apart</div>
+        <div><span class="num">7 varieties</span>of pepper trained up the palms, in their second year</div>
       </div>
     </div>
-  </section>
-  <style>
-    .ag-good{color:#3B6D11} .ag-warn{color:#7a5410} .ag-bad{color:#A32D2D}
-    #ag-work-pill.ag-good{background:#DDEBC8;color:#3B6D11}
-    #ag-work-pill.ag-warn{background:#F7E6C8;color:#7a5410}
-    #ag-spray-pill.ag-good{background:#DDEBC8;color:#3B6D11}
-    #ag-spray-pill.ag-warn{background:#F7E6C8;color:#7a5410}
-  </style>
+  </div>
+</section>
 
-  <!-- WHAT THIS IS -->
-  <section>
-    <div class="wrap cols-2">
-      <div class="reveal">
-        <span class="section-num">i.</span>
-        <span class="eyebrow plain" style="margin-top:1rem; display:block;">What this is</span>
-        <h2>A working farm — and a <em>living lab</em>.</h2>
-      </div>
-      <div class="reveal d1 stack">
-        <p class="lead">A regenerative farm in the Western Ghats — areca and pepper, jackfruit, a young forest plantation, biocompost, biochar, and rainwater harvesting in build.</p>
-        <p class="body-lead">It also runs as a living lab: <strong>50+ acres</strong> of managed ground that's instrumented, documented, and open to ventures that need real conditions — not a demo plot — to prove something works.</p>
-        <div class="btn-row"><a class="link-arrow" href="farm.html">Walk the land <i class="ph ph-arrow-right"></i></a></div>
-      </div>
+<section class="band deep" id="needs">
+  <div class="grid">
+    <header class="stick"><h2>Six live needs</h2>
+      <p>Problems on this farm that nobody has solved for us yet. If your technology fits one, test it here.</p>
+      <p class="actions"><a class="btn" href="innovators.html">How a trial works</a></p></header>
+    <div><ul class="rows"><li><h3>Trench maintenance</h3><p>Monsoon channels need re-cutting every season. Local attachments are built for open field.</p><p class="for">For compact machinery, implements, ground robotics</p></li><li><h3>Inter-row weeding</h3><p>Rows so narrow the machine has to straddle a trench, without disturbing the soil. Nothing does it well.</p><p class="for">For agricultural robotics, precision weeding</p></li><li><h3>Labour, and trust</h3><p>No hands where the work is, while people elsewhere are looking for work. Matching them is easy. Trust is not.</p><p class="for">For workforce platforms, verification, rural fintech</p></li><li><h3>Small-scale pyrolysis</h3><p>Barrel retorts are too slow. Commercial units are priced for factories. We need a farm-scale unit that can also take waste from surrounding villages.</p><p class="for">For biochar, bioenergy, decentralised heat</p></li><li><h3>Hyperlocal weather</h3><p>In September 2026, in monsoon season, the farm went 17 days without rain while forecasts kept calling for it.</p><p class="for">For climate tech, sensor networks, forecasting</p></li><li><h3>Agricultural waste</h3><p>Areca husk is dumped or burned. It self-heats to about 60°C and releases methane. It is rich in fibre and lignin, and there is no route to value yet.</p><p class="for">For bio-based materials, industrial biotech</p></li></ul><p class="muted" style="margin-top:18px">One more: spraying at height. Pepper climbs the palms and there is no good rig for treating vines while moving along a row.</p></div>
+  </div>
+</section>
+<figure class="bleed"><picture><source type="image/avif" srcset="images/sunhemp-trenches-480.avif 480w, images/sunhemp-trenches-800.avif 800w, images/sunhemp-trenches-1200.avif 1200w" sizes="100vw"><img src="images/sunhemp-trenches-800.jpg" srcset="images/sunhemp-trenches-480.jpg 480w, images/sunhemp-trenches-800.jpg 800w, images/sunhemp-trenches-1200.jpg 1200w" sizes="100vw" width="1586" height="992" alt="Tall green sunhemp growing between rows of areca palm, with a narrow red trench on each side and a green tag numbered 61 on a trunk" loading="lazy" decoding="async"></picture><figcaption>Row 61. Sunhemp between the rows as green manure, a trench either side: needs one and two in one picture.</figcaption></figure>
+
+<section class="band">
+  <div class="grid">
+    <header><h2>What is running</h2><p>Stated by its real status, with the date.</p><p class="actions"><a href="tech.html">All live data and status</a></p></header>
+    <div>
+      <ul class="rows">
+        <li><h3>Weather</h3><p>The farm’s own station, with a regional model as fallback. The page says which one you are reading.</p></li>
+        <li><h3>Paper registers turned into data</h3><p>The supervisor fills a printed page and photographs it. It becomes rows in the farm database: 3,376 records by 13 November 2026.<svg class="ticks" viewBox="0 0 115 26" preserveAspectRatio="none" role="img" aria-label="17 of 23 registers signed off"><rect x="0" y="0" width="3" height="26" fill="#f08c2e"/><rect x="5" y="0" width="3" height="26" fill="#f08c2e"/><rect x="10" y="0" width="3" height="26" fill="#f08c2e"/><rect x="15" y="0" width="3" height="26" fill="#f08c2e"/><rect x="20" y="0" width="3" height="26" fill="#f08c2e"/><rect x="25" y="0" width="3" height="26" fill="#f08c2e"/><rect x="30" y="0" width="3" height="26" fill="#f08c2e"/><rect x="35" y="0" width="3" height="26" fill="#f08c2e"/><rect x="40" y="0" width="3" height="26" fill="#f08c2e"/><rect x="45" y="0" width="3" height="26" fill="#f08c2e"/><rect x="50" y="0" width="3" height="26" fill="#f08c2e"/><rect x="55" y="0" width="3" height="26" fill="#f08c2e"/><rect x="60" y="0" width="3" height="26" fill="#f08c2e"/><rect x="65" y="0" width="3" height="26" fill="#f08c2e"/><rect x="70" y="0" width="3" height="26" fill="#f08c2e"/><rect x="75" y="0" width="3" height="26" fill="#f08c2e"/><rect x="80" y="0" width="3" height="26" fill="#f08c2e"/><rect x="85" y="8" width="3" height="18" fill="#7f8d84"/><rect x="90" y="8" width="3" height="18" fill="#7f8d84"/><rect x="95" y="8" width="3" height="18" fill="#7f8d84"/><rect x="100" y="8" width="3" height="18" fill="#7f8d84"/><rect x="105" y="8" width="3" height="18" fill="#7f8d84"/><rect x="110" y="8" width="3" height="18" fill="#7f8d84"/></svg><span class="tag muted">17 of 23 registers and automations signed off, 18 December 2026</span></p></li>
+        <li><h3>Palm-by-palm survey</h3><p>In progress.<svg class="ticks" viewBox="0 0 470 26" preserveAspectRatio="none" role="img" aria-label="26 of 94 rows surveyed"><rect x="0" y="0" width="3" height="26" fill="#f08c2e"/><rect x="5" y="0" width="3" height="26" fill="#f08c2e"/><rect x="10" y="0" width="3" height="26" fill="#f08c2e"/><rect x="15" y="0" width="3" height="26" fill="#f08c2e"/><rect x="20" y="0" width="3" height="26" fill="#f08c2e"/><rect x="25" y="0" width="3" height="26" fill="#f08c2e"/><rect x="30" y="0" width="3" height="26" fill="#f08c2e"/><rect x="35" y="0" width="3" height="26" fill="#f08c2e"/><rect x="40" y="0" width="3" height="26" fill="#f08c2e"/><rect x="45" y="0" width="3" height="26" fill="#f08c2e"/><rect x="50" y="0" width="3" height="26" fill="#f08c2e"/><rect x="55" y="0" width="3" height="26" fill="#f08c2e"/><rect x="60" y="0" width="3" height="26" fill="#f08c2e"/><rect x="65" y="0" width="3" height="26" fill="#f08c2e"/><rect x="70" y="0" width="3" height="26" fill="#f08c2e"/><rect x="75" y="0" width="3" height="26" fill="#f08c2e"/><rect x="80" y="0" width="3" height="26" fill="#f08c2e"/><rect x="85" y="0" width="3" height="26" fill="#f08c2e"/><rect x="90" y="0" width="3" height="26" fill="#f08c2e"/><rect x="95" y="0" width="3" height="26" fill="#f08c2e"/><rect x="100" y="0" width="3" height="26" fill="#f08c2e"/><rect x="105" y="0" width="3" height="26" fill="#f08c2e"/><rect x="110" y="0" width="3" height="26" fill="#f08c2e"/><rect x="115" y="0" width="3" height="26" fill="#f08c2e"/><rect x="120" y="0" width="3" height="26" fill="#f08c2e"/><rect x="125" y="0" width="3" height="26" fill="#f08c2e"/><rect x="130" y="8" width="3" height="18" fill="#7f8d84"/><rect x="135" y="8" width="3" height="18" fill="#7f8d84"/><rect x="140" y="8" width="3" height="18" fill="#7f8d84"/><rect x="145" y="8" width="3" height="18" fill="#7f8d84"/><rect x="150" y="8" width="3" height="18" fill="#7f8d84"/><rect x="155" y="8" width="3" height="18" fill="#7f8d84"/><rect x="160" y="8" width="3" height="18" fill="#7f8d84"/><rect x="165" y="8" width="3" height="18" fill="#7f8d84"/><rect x="170" y="8" width="3" height="18" fill="#7f8d84"/><rect x="175" y="8" width="3" height="18" fill="#7f8d84"/><rect x="180" y="8" width="3" height="18" fill="#7f8d84"/><rect x="185" y="8" width="3" height="18" fill="#7f8d84"/><rect x="190" y="8" width="3" height="18" fill="#7f8d84"/><rect x="195" y="8" width="3" height="18" fill="#7f8d84"/><rect x="200" y="8" width="3" height="18" fill="#7f8d84"/><rect x="205" y="8" width="3" height="18" fill="#7f8d84"/><rect x="210" y="8" width="3" height="18" fill="#7f8d84"/><rect x="215" y="8" width="3" height="18" fill="#7f8d84"/><rect x="220" y="8" width="3" height="18" fill="#7f8d84"/><rect x="225" y="8" width="3" height="18" fill="#7f8d84"/><rect x="230" y="8" width="3" height="18" fill="#7f8d84"/><rect x="235" y="8" width="3" height="18" fill="#7f8d84"/><rect x="240" y="8" width="3" height="18" fill="#7f8d84"/><rect x="245" y="8" width="3" height="18" fill="#7f8d84"/><rect x="250" y="8" width="3" height="18" fill="#7f8d84"/><rect x="255" y="8" width="3" height="18" fill="#7f8d84"/><rect x="260" y="8" width="3" height="18" fill="#7f8d84"/><rect x="265" y="8" width="3" height="18" fill="#7f8d84"/><rect x="270" y="8" width="3" height="18" fill="#7f8d84"/><rect x="275" y="8" width="3" height="18" fill="#7f8d84"/><rect x="280" y="8" width="3" height="18" fill="#7f8d84"/><rect x="285" y="8" width="3" height="18" fill="#7f8d84"/><rect x="290" y="8" width="3" height="18" fill="#7f8d84"/><rect x="295" y="8" width="3" height="18" fill="#7f8d84"/><rect x="300" y="8" width="3" height="18" fill="#7f8d84"/><rect x="305" y="8" width="3" height="18" fill="#7f8d84"/><rect x="310" y="8" width="3" height="18" fill="#7f8d84"/><rect x="315" y="8" width="3" height="18" fill="#7f8d84"/><rect x="320" y="8" width="3" height="18" fill="#7f8d84"/><rect x="325" y="8" width="3" height="18" fill="#7f8d84"/><rect x="330" y="8" width="3" height="18" fill="#7f8d84"/><rect x="335" y="8" width="3" height="18" fill="#7f8d84"/><rect x="340" y="8" width="3" height="18" fill="#7f8d84"/><rect x="345" y="8" width="3" height="18" fill="#7f8d84"/><rect x="350" y="8" width="3" height="18" fill="#7f8d84"/><rect x="355" y="8" width="3" height="18" fill="#7f8d84"/><rect x="360" y="8" width="3" height="18" fill="#7f8d84"/><rect x="365" y="8" width="3" height="18" fill="#7f8d84"/><rect x="370" y="8" width="3" height="18" fill="#7f8d84"/><rect x="375" y="8" width="3" height="18" fill="#7f8d84"/><rect x="380" y="8" width="3" height="18" fill="#7f8d84"/><rect x="385" y="8" width="3" height="18" fill="#7f8d84"/><rect x="390" y="8" width="3" height="18" fill="#7f8d84"/><rect x="395" y="8" width="3" height="18" fill="#7f8d84"/><rect x="400" y="8" width="3" height="18" fill="#7f8d84"/><rect x="405" y="8" width="3" height="18" fill="#7f8d84"/><rect x="410" y="8" width="3" height="18" fill="#7f8d84"/><rect x="415" y="8" width="3" height="18" fill="#7f8d84"/><rect x="420" y="8" width="3" height="18" fill="#7f8d84"/><rect x="425" y="8" width="3" height="18" fill="#7f8d84"/><rect x="430" y="8" width="3" height="18" fill="#7f8d84"/><rect x="435" y="8" width="3" height="18" fill="#7f8d84"/><rect x="440" y="8" width="3" height="18" fill="#7f8d84"/><rect x="445" y="8" width="3" height="18" fill="#7f8d84"/><rect x="450" y="8" width="3" height="18" fill="#7f8d84"/><rect x="455" y="8" width="3" height="18" fill="#7f8d84"/><rect x="460" y="8" width="3" height="18" fill="#7f8d84"/><rect x="465" y="8" width="3" height="18" fill="#7f8d84"/></svg><span class="tag muted">26 of 94 rows done, 19 December 2026</span></p></li>
+        <li><h3>Kannada weather advisory</h3><p>A short advisory over WhatsApp. No app and no login.</p></li>
+      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- PHOTO BREAK -->
-  <figure class="photo-break tall" data-parallax="0.08">
-    <img src="images/areca-banana-canopy.jpg" alt="Banana intercropped beneath a stand of areca palms at Aré Guḍi" />
-    <figcaption>Banana under the areca canopy · 2026 · Western Ghats</figcaption>
-  </figure>
+<section class="photos duo off">
+  <figure><picture><source type="image/avif" srcset="images/pepper-spikes-forest-480.avif 480w, images/pepper-spikes-forest-800.avif 800w, images/pepper-spikes-forest-1200.avif 1200w" sizes="50vw"><img src="images/pepper-spikes-forest-800.jpg" srcset="images/pepper-spikes-forest-480.jpg 480w, images/pepper-spikes-forest-800.jpg 800w, images/pepper-spikes-forest-1200.jpg 1200w" sizes="50vw" width="2600" height="4160" alt="Long green pepper spikes hanging among heart-shaped leaves on a tree in the forest plot" loading="lazy" decoding="async"></picture><figcaption>Pepper spikes in the forest plot. 14 November 2026.</figcaption></figure>
+  <figure><picture><source type="image/avif" srcset="images/beekeeper-side-hive-480.avif 480w, images/beekeeper-side-hive-800.avif 800w, images/beekeeper-side-hive-1200.avif 1200w" sizes="50vw"><img src="images/beekeeper-side-hive-800.jpg" srcset="images/beekeeper-side-hive-480.jpg 480w, images/beekeeper-side-hive-800.jpg 800w, images/beekeeper-side-hive-1200.jpg 1200w" sizes="50vw" width="1673" height="2048" alt="A beekeeper in hat, veil and orange gloves lifting a frame of comb out of a green hive box among the palms" loading="lazy" decoding="async"></picture><figcaption>Checking a hive in the plantation. May 2026.</figcaption></figure>
+</section>
 
-  <!-- THREE PILLARS -->
-  <section class="band">
-    <div class="wrap">
-      <div class="reveal" style="margin-bottom:3rem;">
-        <span class="section-num">ii.</span>
-        <span class="eyebrow plain" style="margin-top:1rem; display:block;">How the ground earns its keep</span>
-        <h2>Three things, done for real.</h2>
-      </div>
-      <div class="cols-3">
-        <div class="card reveal">
-          <i class="ph ph-plant ico"></i>
-          <h3>Grown in layers</h3>
-          <p>3,000 areca palms with pepper trained up the trunks, jackfruit, banana, and a regenerating forest plantation — a canopy, not a monoculture.</p>
-          <div class="meta">7 ac · 3,000 palms</div>
-        </div>
-        <div class="card reveal d1">
-          <i class="ph ph-flask ico"></i>
-          <h3>Closed loops</h3>
-          <p>Farm waste becomes fertility on-site: a 200L biochar retort and 30 batch-tracked biocompost piles. Solar powered where it counts.</p>
-          <div class="meta">200L retort · 30 piles</div>
-        </div>
-        <div class="card reveal d2">
-          <i class="ph ph-broadcast ico"></i>
-          <h3>Instrumented</h3>
-          <p>Live weather, soil sensors over LoRaWAN, and BirdNET acoustic monitoring — a live data baseline running across the plots.</p>
-          <div class="meta">20+ species · 4/5 sensors live</div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="band dark">
+  <div class="grid">
+    <header><h2>Field log</h2><p class="muted">What happened, including what went wrong.</p><p class="actions"><a href="tech.html#log">The full log</a></p></header>
+    <ol class="log" data-fieldlog data-limit="3">
+<li><time datetime="2026-12-19">19 Dec 2026</time><p>Biochar batch 16 done. Three forest hives checked, all healthy. Pepper in the forest plot is two to three weeks from picking.</p><figure><picture><source type="image/avif" srcset="images/biochar-retort-480.avif 480w, images/biochar-retort-800.avif 800w, images/biochar-retort-1200.avif 1200w" sizes="(min-width: 560px) 420px, 100vw"><img src="images/biochar-retort-800.jpg" srcset="images/biochar-retort-480.jpg 480w, images/biochar-retort-800.jpg 800w, images/biochar-retort-1200.jpg 1200w" sizes="(min-width: 560px) 420px, 100vw" width="2600" height="3328" alt="The barrel retort standing on red soil with its chimney fitted" loading="lazy" decoding="async"></picture><figcaption>The barrel retort, photographed 9 December 2026.</figcaption></figure></li>
+<li><time datetime="2026-12-18">18 Dec 2026</time><p>First compost pile of the season built and covered: areca husk and cow dung.</p></li>
+<li><time datetime="2026-12-16">16 Dec 2026</time><p>All 94 rows watered: rows 42 to 94 in the morning, rows 1 to 41 overnight.</p></li>
+    </ol>
+  </div>
+</section>
 
-  <!-- FOUNDER LINE -->
-  <section>
-    <div class="wrap narrow reveal" style="text-align:center;">
-      <span class="eyebrow" style="justify-content:center;">The founder</span>
-      <p class="pull" style="margin-inline:auto;">Built and run by Kiran Gange — where his work on <em>data-driven systems</em> meets soil.</p>
-      <p class="note" style="max-width:54ch; margin:1.8rem auto 0;">Kiran also founded RapidPricer (AI retail pricing, Amsterdam). Aré Guḍi is the ground where that thinking gets tested against monsoon, lateritic soil, and a working crop.</p>
-      <div class="btn-row" style="justify-content:center;"><a class="link-arrow" href="https://kirangange.com">Read the full story · kirangange.com <i class="ph ph-arrow-up-right"></i></a></div>
-    </div>
-  </section>
-
-  <!-- FOR INNOVATORS TEASER -->
-  <section class="band">
-    <div class="wrap cols-2 even" style="align-items:center;">
-      <figure class="figure bare reveal" data-parallax="0.06" style="height:clamp(360px,48vw,560px);">
-        <img src="images/soil-macro.jpg" alt="Worked red lateritic soil with a tractor behind" />
-      </figure>
-      <div class="reveal d1 stack">
-        <span class="section-num">iii.</span>
-        <span class="eyebrow plain" style="margin-top:1rem; display:block;">For innovators</span>
-        <h2>Real ground to <em>prove it</em> on.</h2>
-        <p class="lead">Building agri-tech, sensors, or biological inputs and need real ground to validate on?</p>
-        <p class="body-lead">Aré Guḍi is a test-bed with the team, conditions, and instrumentation already in place — a full monsoon cycle and a mature commercial crop, not a greenhouse.</p>
-        <div class="btn-row"><a class="link-arrow" href="innovators.html">How ventures validate here <i class="ph ph-arrow-right"></i></a></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VISIT TEASER -->
-  <section class="hero-full center" style="min-height:clamp(500px,74vh,740px);" data-parallax="0.1">
-    <div class="bg"><img src="images/tractor-lowangle.jpg" alt="Working the ground beneath towering areca palms" /></div>
-    <div class="wrap on-dark reveal in" style="text-align:center;">
-      <span class="eyebrow" style="justify-content:center;">Visit</span>
-      <h2 style="margin-inline:auto; max-width:18ch;">An immersion, not a tourist stay.</h2>
-      <p class="lead" style="margin:1.6rem auto 0; max-width:48ch;">Individual visits are by approval, 5-night minimum. The eco-built farmhouse is your base — clean, connected, productive, in the middle of the Western Ghats.</p>
-      <div class="btn-row" style="justify-content:center;"><a class="btn btn-primary" href="visit.html">Request a Visit</a></div>
-    </div>
-  </section>
-
-  <footer class="site-foot">
-    <div class="wrap">
-      <div class="cols">
-        <div>
-          <a class="brand" href="index.html"><img src="images/are-gudi-logo.png" alt="Aré Guḍi" class="brand-logo"></a>
-          <p style="margin-top:1.2rem; max-width:34ch;">A traditional farm wired for the future — the Western Ghats, Karnataka.</p>
-        </div>
-        <div>
-          <span class="eyebrow plain">Explore</span>
-          <div class="fcol">
-            <a href="farm.html">The Farm</a>
-            <a href="tech.html">Live Data / The Tech</a>
-            <a href="innovators.html">For Innovators</a>
-            <a href="visit.html">Visit / Apply</a>
-          </div>
-        </div>
-        <div>
-          <span class="eyebrow plain">Connect</span>
-          <div class="fcol">
-            <a href="mailto:kirangange@gmail.com">kirangange@gmail.com</a>
-            <a href="https://kirangange.com">kirangange.com</a>
-            <a href="https://globallaunchbase.com">Global Launch Base</a>
-          </div>
-        </div>
-      </div>
-      <small>© <span data-year>2026</span> Aré Guḍi Farms · Western Ghats, Karnataka, India · High-tech powered. Tradition rooted.</small>
-    </div>
-  </footer>
-
-  <script src="js/nav.js"></script>
-  <script src="js/site.js"></script>
-  <script src="js/live.js"></script>
-  <script src="js/conditions-banner.js"></script>
+<section class="band">
+  <div class="grid half">
+    <div><h2>Three ways in</h2><p style="margin-top:16px">Requests are read personally and answered by email. There is no instant booking.</p>
+    <ul class="rows one" style="margin-top:28px">
+      <li><h3>A day on the farm</h3><p>For a group: a company, a university, a delegation.</p></li>
+      <li><h3>A personal stay</h3><p>By approval, five nights or more.</p></li>
+      <li><h3>A trial</h3><p>A defined test window on a real crop, run with the field team.</p></li>
+    </ul>
+    <p class="actions" style="margin-top:28px"><a class="btn" href="visit.html#request">Request a visit</a></p></div>
+    <figure><picture><source type="image/avif" srcset="images/tractor-in-avenue-480.avif 480w, images/tractor-in-avenue-800.avif 800w, images/tractor-in-avenue-1200.avif 1200w" sizes="(min-width: 900px) 50vw, 100vw"><img src="images/tractor-in-avenue-800.jpg" srcset="images/tractor-in-avenue-480.jpg 480w, images/tractor-in-avenue-800.jpg 800w" sizes="(min-width: 900px) 50vw, 100vw" width="1283" height="2048" alt="A small red tractor far down an avenue of tall palms, tilled red soil in the foreground" loading="lazy" decoding="async"></picture><figcaption>A working day on the main avenue. May 2026.</figcaption></figure>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div><img src="images/are-gudi-logo.png" alt="Aré Guḍi logo: a small shrine between two palms, with the name in Latin and Kannada script" width="200" height="200" loading="lazy"></div>
+    <ul><li><a href="farm.html">The farm</a></li><li><a href="tech.html">Live data</a></li><li><a href="innovators.html">For innovators</a></li><li><a href="visit.html">Visit</a></li></ul>
+    <ul><li><a href="mailto:kirangange@gmail.com">Email the farm</a></li><li><a href="visit.html#request">Request a visit or a trial</a></li><li><a href="https://globallaunchbase.com/farm-accelerator" rel="noopener">Global Launch Base Farm Accelerator</a></li></ul>
+  </div>
+  <small>© <span data-year>2026</span> Aré Guḍi. A working areca and pepper farm in the Western Ghats, Karnataka, India.</small>
+</footer>
+<script src="js/site.js" defer></script><script src="js/conditions-banner.js" defer></script><script src="js/fieldlog.js" defer></script><script src="js/grove.js" defer></script>
 </body>
 </html>

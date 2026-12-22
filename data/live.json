@@ -1,5 +1,5 @@
 {
-  "_comment": "Contract for the Pi / n8n pipeline — overwrite this whole file on each push. `updated` MUST be a current ISO timestamp: live.js discards any feed older than 6 hours and renders blanks instead, so a stale file can never appear as a current reading. Null values render as an em-dash.",
+  "_comment": "Contract for the field pipeline: overwrite this whole file on each push. `updated` MUST be a current ISO timestamp: live.js discards any feed older than 6 hours and shows 'not connected yet' instead, so a stale file can never appear as a current reading. Null values render as a dash. trailcam.has_human must be true for any frame with a person in it; such frames are never shown.",
   "updated": null,
   "weather": {
     "temp_c": null,
